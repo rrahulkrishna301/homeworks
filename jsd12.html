@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 420px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 12px;
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+    textarea {
+      height: 100px;
+      resize: vertical;
+    }
+    button {
+      padding: 8px 16px;
+    }
+    #confirmation {
+      color: green;
+      margin-top: 16px;
+      min-height: 1.2em;
+    }
+    #feedbackDisplay {
+      margin-top: 16px;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+
+  <form id="feedbackForm">
+    <input type="text" id="name" placeholder="Your name" required>
+    <textarea id="feedback" placeholder="Your feedback" required></textarea>
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="confirmation"></p>
+
+  <div id="feedbackDisplay"></div>
+
+  <script>
+    const form = document.getElementById("feedbackForm");
+    const nameInput = document.getElementById("name");
+    const feedbackInput = document.getElementById("feedback");
+    const confirmation = document.getElementById("confirmation");
+    const display = document.getElementById("feedbackDisplay");
+    let timer;
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault(); // no page refresh
+
+      // Show submitted values (textContent keeps it safe from HTML injection)
+      display.innerHTML = "";
+      const nameLine = document.createElement("p");
+      const feedbackLine = document.createElement("p");
+      nameLine.innerHTML = "<strong>Name:</strong> ";
+      nameLine.append(nameInput.value);
+      feedbackLine.innerHTML = "<strong>Feedback:</strong> ";
+      feedbackLine.append(feedbackInput.value);
+      display.append(nameLine, feedbackLine);
+
+      // Green confirmation, auto-hides after 5 seconds
+      confirmation.textContent = "Thanks for your feedback!";
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        confirmation.textContent = "";
+      }, 5000);
+
+      form.reset();
+    });
+
+    display.addEventListener("mouseover", function () {
+      display.style.color = "blue";
+    });
+
+    display.addEventListener("mouseout", function () {
+      display.style.color = "black";
+    });
+  </script>
+
+</body>
+</html>
