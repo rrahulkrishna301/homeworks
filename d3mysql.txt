@@ -1,0 +1,31 @@
+CREATE TABLE bookstore (
+  id INT,
+  title VARCHAR(100),
+  author VARCHAR(50),
+  price INT,
+  stock_status VARCHAR(20),
+  genre VARCHAR(50)
+);
+
+INSERT INTO books (id, title, author, price, stock_status, genre) VALUES
+(1, 'The Alchemist', 'Paulo Coelho', 300, 'In Stock', 'Fiction'),
+(2, 'Sapiens', 'Yuval Noah Harari', 750, 'Out of Stock', 'History'),
+(3, 'A Brief History of Time', 'Stephen Hawking', 380, 'In Stock', 'Science'),
+(4, 'The Great Gatsby', 'F. Scott Fitzgerald', 450, 'In Stock', 'Fiction'),
+(5, 'Atomic Habits', 'James Clear', 720, 'In Stock', 'Self-Help'),
+(6, 'Angels and Demons', 'Dan Brown', 350, 'Out of Stock', 'Thriller');
+
+-- Q1: Unique genres
+SELECT DISTINCT genre FROM books;
+
+-- Q2: In stock and price below 400
+SELECT * FROM books WHERE stock_status = 'In Stock' AND price < 400;
+
+-- Q3: Out of stock or price above 700
+SELECT * FROM books WHERE stock_status = 'Out of Stock' OR price > 700;
+
+-- Q4: Title, price, and price with 10% GST
+SELECT title, price, price * 1.10 AS price_with_gst FROM books;
+
+-- Q5: Title, price, stock status, highest price first
+SELECT title, price, stock_status FROM books ORDER BY price DESC;
