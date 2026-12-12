@@ -1,0 +1,48 @@
+-- Create the database and table
+CREATE DATABASE student_enrollment;
+USE student_enrollment;
+
+CREATE TABLE students (
+    id        INT PRIMARY KEY,
+    name      VARCHAR(100),
+    course    VARCHAR(100),
+    fees_paid INT,
+    status    VARCHAR(10)
+);
+
+-- 1. Insert 3 new students
+INSERT INTO students (id, name, course, fees_paid, status) VALUES
+(1, 'Alice', 'Web Development', 5000, 'Inactive'),
+(2, 'Bob', 'Data Science', 7000, 'Inactive'),
+(3, 'Charlie', 'UI/UX Design', 4000, 'Active');
+
+-- 2. View students whose fees_paid is greater than 5000
+SELECT * FROM students
+WHERE fees_paid > 5000;
+
+-- 3. Set status to 'Active' for Web Development students
+UPDATE students
+SET status = 'Active'
+WHERE course = 'Web Development';
+
+-- 4. Increase fees_paid by 1000 for Data Science students
+UPDATE students
+SET fees_paid = fees_paid + 1000
+WHERE course = 'Data Science';
+
+-- 5. For id 3: set status to 'Inactive' and reduce fees_paid by 500
+UPDATE students
+SET status = 'Inactive',
+    fees_paid = fees_paid - 500
+WHERE id = 3;
+
+-- 6. Delete the student whose id is 2
+DELETE FROM students
+WHERE id = 2;
+
+-- 7. Delete all 'Inactive' students
+DELETE FROM students
+WHERE status = 'Inactive';
+
+-- View the final result
+SELECT * FROM students;
