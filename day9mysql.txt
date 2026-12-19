@@ -1,0 +1,41 @@
+CREATE DATABASE IF NOT EXISTS company;
+USE company;
+
+DROP TABLE IF EXISTS departments;
+DROP TABLE IF EXISTS employees;
+
+CREATE TABLE employees (
+    id   INT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL
+);
+
+
+CREATE TABLE departments (
+    emp_id          INT,
+    department_name VARCHAR(100)
+);
+
+INSERT INTO employees (id, name) VALUES
+(1, 'Anjali'),
+(2, 'Rohan'),
+(3, 'Meena');
+
+INSERT INTO departments (emp_id, department_name) VALUES
+(1, 'HR'),
+(2, 'IT'),
+(4, 'Finance');
+
+-- Task 1: All employees with department (NULL if none)
+SELECT e.id, e.name, d.department_name
+FROM employees e
+LEFT JOIN departments d ON e.id = d.emp_id;
+
+-- Task 2: Only employees who have a department
+SELECT e.id, e.name, d.department_name
+FROM employees e
+INNER JOIN departments d ON e.id = d.emp_id;
+
+-- Task 3: All department assignments, even if the employee doesn't exist
+SELECT d.emp_id, e.name, d.department_name
+FROM departments d
+LEFT JOIN employees e ON d.emp_id = e.id;
